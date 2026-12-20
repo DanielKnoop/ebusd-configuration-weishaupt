@@ -1,6 +1,6 @@
 # WTC: Status, Fachmannparameter und Zähler
 
-Stand der Erprobung: November 2026, WTC 15-A, ebusd 26.1.
+Stand der Erprobung: 20.12.2026, WTC 15-A (SW 03.06, HW 03.01), ebusd 26.1.
 Die Adressen und Umrechnungen sind nicht für andere Firmwarestände bestätigt.
 
 ## Passiver Status: `sc Act` (`500A`)
@@ -37,7 +37,7 @@ nicht verändert werden.
 
 | Feld | Bedeutung | Auswertung / Sicherheit |
 |---|---|---|
-| `P31` | Maximaler Vorlauf-Sollwert | °C; plausible Zuordnung |
+| `P31` | Maximaler Vorlauf-Sollwert | °C an Adresse `0x17` in `Fachmann1`, bestätigt |
 | `P32` | Schaltdifferenz Vorlauf | Betrag in K (Regelung ± Wert); plausible Zuordnung |
 | `P34` | Brenner-Taktsperre | Untere 5 Bit, Minuten; bestätigt |
 | `P36Raw` | Minimale Kesselleistung | Rohwert; bestätigt |
@@ -54,6 +54,16 @@ Leistungswerte werden als `floor(Prozent × 2,55)` gespeichert. Für die Anzeige
 kann auf die nächste ganze Prozentzahl von `Rohwert / 2,55` gerundet werden.
 Für P51 passt bisher `-(Rohwert + 3)` K, geprüft an −5 und −6 K; andere Werte
 sind noch offen. P53 wird als `-Rohwert` K ausgewertet.
+
+Am 20.12.2026 wurde nur P31 am Bedienfeld von 35 auf 36 °C und anschließend
+zurück auf 35 °C gestellt. In den Antworten auf `31f6500003d3b217` folgte
+allein das erste Nutzbyte (Bank 2, Adresse `0x17`) beiden Änderungen.
+
+| Buszeit (MEZ) | P31 am Bedienfeld | Rohantwort `Fachmann1` |
+|---|---:|---|
+| 19:36:44 | 35 °C | `0d002302ef6e82545454431e3c62` |
+| 19:53:20 | 36 °C | `0d002402ef6e82545454431e3c62` |
+| 19:55:06 | 35 °C | `0d002302ef6e82545454431e3c62` |
 
 Am 20.12.2026 wurde P52 an der WTC 15-A (SW 03.06, HW 03.01) am Bedienfeld von 60 auf 55 min gestellt und auf 60 min zurückgestellt.
 Die Rohantworten auf `31f6500003e7b223` waren bei 55 min `0d000f7f0400375051340f8f0901` und bei 60 min `0d000f7f04003c5051340f8f0901`.
@@ -77,6 +87,19 @@ I40 ist ein rückstellbarer Zähler mit einem Anzeigebereich von 0 bis 999 und
 kein unbegrenzt wachsender Gesamtzähler. Überlauf und manuelle Rückstellung
 müssen bei Differenzen berücksichtigt werden. I41 ist auf ein Byte begrenzt.
 I42/I43 (Gesamtzähler am Gerät) werden hier nicht dekodiert.
+
+Am 20.12.2026 wurden beide Wertepaare am Bedienfeld abgelesen und mit den
+Antworten auf `31f650000368b3f0` verglichen.
+
+| Buszeit (MEZ) | I40 · Starts | I41 · Stunden | Rohantwort `sc Zaehler` |
+|---|---:|---:|---|
+| 19:36:56 | 699 | 237 | `0d0003ff350302bbed283c00ff00` |
+| 19:48:22 | 700 | 238 | `0d0003ff350302bcee303c00ff00` |
+
+Die Nutzbytes 5–6 für I40 wechselten von `02 bb` auf `02 bc`, Nutzbyte 7 für
+I41 von `ed` auf `ee`. Beim früheren Displayabgleich am 31.10.2026 ergaben
+dieselben Felder 861 Starts (`03 5d`) und 210 Stunden (`d2`).
+[Messprotokoll in Issue #5](https://github.com/aghulas/weishaupt-ebus/issues/5#issuecomment-7892592470)
 
 ## Prüfbytes: inzwischen mit historischen Daten bestätigt
 

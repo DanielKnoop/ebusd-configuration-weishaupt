@@ -5,6 +5,12 @@ Ursprungsprojekts einschließlich ihrer Branches. Acht enthielten keine
 zusätzlichen Commits. Die folgenden Erkenntnisse wurden gezielt bewertet;
 ein vollständiger Merge eines fremden Forks findet nicht statt.
 
+aghulas pflegt die Weishaupt-Gerätedefinitionen inzwischen als TypeSpec im
+[Branch `weishaupt` von `aghulas/ebusd-configuration`](https://github.com/aghulas/ebusd-configuration/tree/weishaupt).
+Die daraus kompilierten CSV-Dateien für ebusd erscheinen unter
+[Releases](https://github.com/aghulas/ebusd-configuration/releases). Die folgenden
+Verweise auf das frühere Repository dokumentieren den damaligen Quellenstand.
+
 ## Übernommen: vollständige Auswahl der Urlaubstage
 
 [NGallmann, Commit 9a659d1](https://github.com/NGallmann/ebusd-configuration-weishaupt/commit/9a659d11111bfc3cbb93e9d79863709c865b9a97)

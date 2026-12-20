@@ -46,7 +46,7 @@ nicht verändert werden.
 | `P41` | Pumpennachlaufzeit | Unteres Halbbyte, Minuten; bestätigt |
 | `P50` | Vorlaufüberhöhung Warmwasser | K; plausible Zuordnung |
 | `P51Raw` | Schaltdifferenz Warmwasser | Unteres Halbbyte; Zuordnung bestätigt, Formel vorläufig |
-| `P52` | Maximale Warmwasser-Ladezeit | Minuten; plausible Zuordnung |
+| `P52` | Maximale Warmwasser-Ladezeit | Minuten an Adresse `0x27` in `Fachmann2`, bestätigt |
 | `P53Raw` | Speicher-Absenkung | Betrag in K; bestätigt |
 | `P20` | Außenfühlerkorrektur | Vorzeichenbehaftete °C; bestätigt |
 
@@ -54,6 +54,11 @@ Leistungswerte werden als `floor(Prozent × 2,55)` gespeichert. Für die Anzeige
 kann auf die nächste ganze Prozentzahl von `Rohwert / 2,55` gerundet werden.
 Für P51 passt bisher `-(Rohwert + 3)` K, geprüft an −5 und −6 K; andere Werte
 sind noch offen. P53 wird als `-Rohwert` K ausgewertet.
+
+Am 20.12.2026 wurde P52 an der WTC 15-A (SW 03.06, HW 03.01) am Bedienfeld von 60 auf 55 min gestellt und auf 60 min zurückgestellt.
+Die Rohantworten auf `31f6500003e7b223` waren bei 55 min `0d000f7f0400375051340f8f0901` und bei 60 min `0d000f7f04003c5051340f8f0901`.
+Nur Byte `0x27` folgte der Einstellung. In `Fachmann1` blieb `0x21` beim Wechsel von 60 auf 55 min bei `0x3C`.
+P43 als mögliche Bedeutung von `0x21` ist an dieser Anlage offen, da das Bedienfeld P43 ausblendet.
 
 Die Abfragen liefern gelegentlich einen ganzen Block unplausibler Werte, der bei
 späteren Abfragen verschwindet. Einzelwerte deshalb nicht als Parameteränderung
